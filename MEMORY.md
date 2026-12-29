@@ -26,7 +26,7 @@ pnpm dev
 
 # Production build (includes type checking)
 pnpm build
-# Equivalent to: astro check && astro build && pagefind --site dist && cp -r dist/pagefind public/
+# Equivalent to: astro check && astro build && pagefind --site dist && node copy-pagefind.mjs
 
 # Type checking only
 astro check
@@ -39,9 +39,9 @@ astro check
 ```
 src/
 ├── pages/           # Route pages (index, about, CV, posts, tags, archives)
-├── layouts/         # Layout components (Layout, Main, PostDetails, AboutLayout)
+├── layouts/         # Layout components (Layout, PostLayout)
 ├── components/      # UI components (Header, Footer, Card, Comments, etc.)
-├── data/blog/       # Blog content (Markdown/MDX)
+├── content/posts/   # Blog content (Markdown/MDX)
 │   ├── _Announcements/
 │   ├── _Application/
 │   ├── _CS50/
@@ -49,42 +49,22 @@ src/
 ├── utils/           # Utility functions
 ├── assets/          # Static resources (icons, images)
 ├── styles/          # Global CSS + Tailwind
-└── config.ts        # Site configuration
+└── custom/          # Own additions (comments, KaTeX styles)
 ```
 
 ### Key Files
 
 - `astro.config.ts` - Astro configuration (plugins, Markdown, fonts, Shiki)
-- `src/config.ts` - Site settings (website, author, pagination, theme)
-- `src/constants.ts` - Social links, share links, Giscus config
+- `astro-paper.config.ts` - Site settings, social links, share links
+- `src/custom/Comments.tsx` - Giscus config
 - `src/content.config.ts` - Blog post schema (frontmatter fields)
 
 ## Discovered Durable Knowledge
 
-### Shiki Type Incompatibility (2026-07-07)
-
-**Issue**: `@shikijs/transformers` (v4.3.1) type incompatibility with `@shikijs/types` (v4.2.0)
-
-**Root Cause**: `@shikijs/transformers` depends on `@shikijs/types@4.3.1` while Astro internally uses `@shikijs/types@4.2.0`. The `ShikiTransformer` type's `preprocess` method signature differs between versions.
-
-**Resolution**: Use `as any` type assertion in `astro.config.ts` for the transformers array.
-
-**Affected Code**:
-```typescript
-// astro.config.ts line 42-44
-transformers: [
-  transformerNotationHighlight(),
-  transformerNotationWordHighlight(),
-  transformerNotationDiff(),
-] as any  // Bypasses type checking for version mismatch
-```
-
-**Future Consideration**: Monitor for Astro or @shikijs/transformers updates that resolve the version conflict.
-
 ### Content Collections
 
 Blog posts use Markdown/MDX with frontmatter schema:
-- `author` (string, defaults to SITE.author)
+- `author` (string, defaults to site.author)
 - `pubDatetime` (date, required)
 - `modDatetime` (date, optional)
 - `title` (string, required)
@@ -104,9 +84,9 @@ Docker multi-stage build:
 
 ## Patterns
 
-- Posts organized by category folders under `src/data/blog/`
+- Posts organized by category folders under `src/content/posts/`
 - Featured posts displayed separately on homepage
-- Pagination for post lists (configurable via `SITE.postPerPage`)
+- Pagination for post lists (configurable via `posts.perPage`)
 - Dynamic OG image generation per post
 - Theme switching (light/dark) with system preference detection
 

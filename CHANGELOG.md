@@ -2,6 +2,111 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## v7.2.1 (2026-11-21)
+
+### Fix
+
+- exclude custom post footer content from search (#729)
+- respect reduced motion for smooth scrolling (#731)
+
+## v7.2.0 (2026-11-15)
+
+### Feat
+
+- add custom slots for head, body end and post end (#728)
+
+## v7.1.0 (2026-11-06)
+
+### Feat
+
+- add a table of contents beside posts and a floating TOC button (#718)
+- improve image lightbox (#666)
+
+### Fix
+
+- group archives by site timezone and drop hidden `/archives` from sitemap (#719)
+- keep `</script>` in a post title from breaking the post's structured data (#715)
+- restore spacing around the RSS icon, archive counts and Back to top label (#714)
+- let wide tables scroll inside posts on small screens (#574) (#712)
+- **og-images**: build no longer fails after adding @astrojs/react (#711)
+- let the build pass with non-JS files like `_headers` in `public/` (#684)
+- make build script work on Windows (#681)
+- let pnpm 9 install the theme (packages in pnpm-workspace.yaml) (#710)
+- add spacing below code block filename labels (#678)
+- drop trailing slash from RSS autodiscovery link (#676)
+- skip scheduled posts when generating dynamic OG images (#709)
+- treat an empty post timezone as unset and skip drafts' timezone check (#708)
+- publish scheduled posts by day in the site timezone (#707)
+
+## v7.0.0 (2026-10-30)
+
+### Feat
+
+- astro v7 upgrade (#664)
+
+### Fix
+
+- move focus to main content when skip-to-content is clicked (#665)
+- respect markdown table column alignment (#668)
+- prev/next post links point the wrong direction (#674)
+- duplicate view-transition-name when posts share the same title (#662)
+
+## v6.1.0 (2026-06-06)
+
+### Feat
+
+- add callout support (#655)
+- add accessible image lightbox for post images (#654)
+
+### Fix
+
+- sanitize post title for valid CSS view-transition-name (#650)
+- iterate all weight matches in getFontPathByWeight (#645)
+- update incorrect RSS link (#649)
+
+## v6.0.0 (2026-05-17)
+
+> ⚠ **BREAKING CHANGES**
+>
+> - User config moved to `astro-paper.config.ts`; `src/config.ts` is now internal resolved defaults only
+> - Blog content directory changed from `src/data/blog` to `src/content/posts`
+> - Pages content moved to `src/content/pages`
+> - Several utility exports and component names updated
+
+### Feat
+
+- **config**: rework into typed user-facing `astro-paper.config.ts` with internal resolved defaults layer (#631)
+- **i18n**: add lightweight i18n layer with English string keys and `useTranslations` helper (#631)
+- **mdx**: add MDX support via @astrojs/mdx (#631)
+- **base-path**: add base path support across routing and asset helpers (#631)
+- **archives**: add archives page (#631)
+- **search**: integrate Pagefind for static full-text search (#631)
+- **toc**: add table of contents for markdown posts (#631)
+- **timezone**: add per-post timezone support with site-level fallback (#631)
+- **rtl**: add RTL language direction support (#631)
+- **share**: add share links in post detail page (#631)
+- **edit-post**: add configurable edit post link in post detail (#631)
+- **back-button**: add back button in post detail (#631)
+- **shiki**: add Shiki transformers for enhanced code block syntax highlighting (#631)
+- integrate Astro fonts API with Google Sans Code font (#602)
+
+### Fix
+
+- **og**: avoid double slashes when appending index.png (#631)
+- **header**: adjust icon button and alignment in mobile (#631)
+- **a11y**: improve muted-foreground color contrast (#631)
+- decouple ClientRouter from lightAndDarkMode feature flag (#631)
+- slugify supports better acronyms and preserve non-latin char (#606)
+- add autofocus in search bar and update search result title style (#603)
+
+### Refactor
+
+- optimize theme script to prevent render-blocking (#601)
+
+### Chore
+
+- upgrade Astro to v6 and align CI to Node.js 24 (#631)
+
 ## v5.5.1 (2026-01-08)
 
 ### Fix

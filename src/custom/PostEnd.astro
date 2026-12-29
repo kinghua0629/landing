@@ -1,0 +1,12 @@
+---
+// Rendered on each post page, after the share links and before the
+// previous/next links. AstroPaper never changes this file after release.
+import type { CollectionEntry } from "astro:content";
+import Comments from "./Comments";
+
+type Props = {
+  post: CollectionEntry<"posts">;
+};
+---
+
+<Comments client:only="react" />

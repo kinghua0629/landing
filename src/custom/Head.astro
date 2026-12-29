@@ -1,0 +1,16 @@
+---
+// Rendered in <head> on every page, after the theme's own tags.
+// AstroPaper never changes this file after release.
+import "katex/dist/katex.min.css";
+
+type Props = {
+  title: string;
+  description: string;
+};
+---
+
+<style is:global>
+  .app-prose .katex-display {
+    color: var(--foreground);
+  }
+</style>

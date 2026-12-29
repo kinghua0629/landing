@@ -4,7 +4,7 @@ This file gives coding agents repository-specific guidance. Keep changes focused
 
 ## Project Overview
 
-This is Ziwen Hua's personal site and blog, forked from AstroPaper. It is an Astro 7 static site using TypeScript, React 19 for the Giscus comments island, Tailwind CSS 4, Markdown/MDX, Pagefind search, and generated Open Graph images.
+This is Ziwen Hua's personal site and blog, based on AstroPaper v7.2.1. It is an Astro 7 static site using TypeScript, React 19 for the Giscus comments island, Tailwind CSS 4, Markdown/MDX, Pagefind search, and generated Open Graph images.
 
 - Package manager: pnpm 11 (`packageManager` is pinned in `package.json`)
 - TypeScript: strict Astro configuration with the `@/*` alias mapped to `src/*`
@@ -26,7 +26,7 @@ pnpm format:check # Check formatting without changing files
 pnpm lint         # Run ESLint, including TypeScript and Astro rules
 ```
 
-`pnpm build` performs type-checking first, so TypeScript or Astro diagnostics fail the build. To inspect build output independently of type errors, use `pnpm astro build && pnpm pagefind --site dist && cp -r dist/pagefind public/`.
+`pnpm build` performs type-checking first, so TypeScript or Astro diagnostics fail the build. To inspect build output independently of type errors, use `pnpm astro build && pnpm pagefind --site dist && node copy-pagefind.mjs`. Do not run `astro check` and `astro build` at the same time: they write the same content cache and the build can fail.
 
 The production Docker image builds with pnpm and serves `dist/` from Nginx on port 80. `docker-compose.yml` is intended for development and exposes the Astro server on port 4321.
 
@@ -37,15 +37,15 @@ The production Docker image builds with pnpm and serves `dist/` from Nginx on po
 | Route | Source | Purpose |
 | --- | --- | --- |
 | `/` | `index.astro` | Profile hero, education, featured posts, and recent posts |
-| `/about/` | `about.md` | Bilingual about page with Markdown, code, and math |
-| `/CV/` | `CV.mdx` | Embedded `public/cv-1.pdf` viewer |
+| `/about/` | `about.astro` + `src/content/pages/about.md` | Bilingual about page with Markdown, code, and math |
+| `/CV/` | `CV.astro` + `src/content/pages/cv.md` | Embedded CV PDF viewer |
 | `/posts/` | `posts/[...page].astro` | Paginated post listing |
 | `/posts/[slug]/` | `posts/[...slug]/index.astro` | Static blog post pages |
 | `/posts/[slug]/index.png` | `posts/[...slug]/index.png.ts` | Per-post dynamic OG images |
 | `/tags/` | `tags/index.astro` | Tag index |
 | `/tags/[tag]/` | `tags/[tag]/[...page].astro` | Paginated posts for a tag |
 | `/search/` | `search.astro` | Pagefind search UI |
-| `/archives/` | `archives/index.astro` | Complete post archive, controlled by `SITE.showArchives` |
+| `/archives/` | `archives/index.astro` | Complete post archive, controlled by `features.showArchives` |
 | `/404` | `404.astro` | Custom not-found page |
 | `/rss.xml` | `rss.xml.ts` | RSS feed |
 | `/robots.txt` | `robots.txt.ts` | Robots metadata |
@@ -53,31 +53,35 @@ The production Docker image builds with pnpm and serves `dist/` from Nginx on po
 
 ### Important Files
 
-- `src/config.ts`: `SITE` settings such as canonical URL, author, pagination, scheduled-post margin, archive/back-button/edit links, dynamic OG images, language, direction, and timezone.
-- `src/constants.ts`: social links, share targets, and Giscus repository/category configuration.
-- `src/content.config.ts`: the `blog` content collection loader and frontmatter schema.
-- `astro.config.ts`: sitemap, React, MDX, Markdown math/TOC/collapse processing, Shiki transformers, Tailwind Vite integration, responsive images, environment schema, and Google font configuration.
+- `astro-paper.config.ts`: all site settings, such as URL, author, pagination, features, language, timezone, social links and share links. `src/config.ts` only fills in defaults, so do not edit it for settings.
+- `src/custom/`: this site's own additions, which AstroPaper never changes. `Comments.tsx` holds the Giscus configuration, `PostEnd.astro` renders it, and `Head.astro` loads the KaTeX styles.
+- `src/content.config.ts`: the `posts` and `pages` content collections and their frontmatter schemas.
+- `src/i18n/`: the theme's interface text.
+- `astro.config.ts`: sitemap, React, MDX, Markdown math/callout/table processing, Shiki transformers, Tailwind Vite integration, responsive images, environment schema, and Google font configuration.
 - `src/utils/`: post filtering/sorting, tags and paths, slugs, OG generation, and Shiki helpers.
-- `src/styles/global.css`: Tailwind 4 CSS-first theme, light/dark color tokens, and shared layout utilities.
+- `src/styles/theme.css`: light/dark color tokens. `src/styles/global.css`: Tailwind 4 setup and shared layout utilities.
+- `src/utils/loadChineseFont.ts`: fetches Noto Sans SC at build time so Chinese titles show in OG images. The theme font has no Chinese characters.
 - `src/styles/typography.css`: prose and Markdown-content styling.
 
 ### Layout and Component Structure
 
 `src/layouts/Layout.astro` is the base HTML shell. It owns metadata, canonical/OG/Twitter tags, JSON-LD, fonts, view transitions, Google site verification, and the early theme script.
 
-- `Main.astro`: standard content wrapper with header, footer, and optional breadcrumb.
-- `AboutLayout.astro`: wrapper used by the Markdown about page.
-- `PostDetails.astro`: post metadata/content, tags, edit/share controls, Giscus comments, previous/next navigation, reading progress, heading anchors, and code-copy behavior.
-- `src/components/Comments.tsx`: the React client island; most other UI components are Astro components.
+- `src/layouts/PostLayout.astro`: SEO and structured data for posts.
+- `src/pages/posts/[...slug]/index.astro` and its `_components/`: post content, side table of contents, tags, edit/share controls, previous/next navigation, image lightbox, heading anchors, and code-copy behavior.
+- `src/components/Main.astro`: standard content wrapper with a page title.
+- `src/custom/Comments.tsx`: the React client island; all other UI components are Astro components.
+
+Theme files changed for this site, which need care in the next upgrade: `Header.astro` (CV link), `Footer.astro` (name and status link), `pages/index.astro` (introduction and education), `pages/CV.astro`, `posts/[...slug]/index.png.ts` (Chinese font), `theme.css` (light accent), and `astro.config.ts` (React, math, and code themes).
 
 ## Blog Content
 
-Posts live under `src/data/blog/` and may be grouped in subdirectories. The collection glob is `**/[^_]*.md`: it accepts Markdown files whose **filename** does not begin with `_`; underscores in parent directory names do not exclude their contents. Blog collection entries are Markdown only, not MDX.
+Posts live under `src/content/posts/` and may be grouped in subdirectories. The collection glob is `**/[^_]*.{md,mdx}`: it accepts Markdown and MDX files whose **filename** does not begin with `_`; underscores in parent directory names do not exclude their contents.
 
 Supported frontmatter:
 
 ```yaml
-author: string # defaults to SITE.author
+author: string # defaults to site.author
 pubDatetime: date # required
 modDatetime: date | null # optional
 title: string # required
@@ -88,15 +92,16 @@ ogImage: local image | URL # optional
 description: string # required
 canonicalURL: string # optional
 hideEditPost: boolean # optional
+hideToc: boolean # optional
 timezone: string # optional
 ```
 
 Post behavior to preserve:
 
 - `getSortedPosts` removes drafts, respects scheduled publication outside development, and sorts by `modDatetime` falling back to `pubDatetime`.
-- Development shows future scheduled posts; production uses `SITE.scheduledPostMargin`.
+- Development shows future scheduled posts; production publishes by calendar day in the post or site timezone, not by time of day.
 - Static post paths exclude drafts. Generated per-post OG routes also exclude drafts and posts with an explicit `ogImage`.
-- Post URLs should be built through `getPath`; tags should be normalized through the slug utilities.
+- Post URLs should be built through `getPostUrl`; tags should be normalized through the slug utilities.
 
 ## Styling and Client Behavior
 
@@ -108,9 +113,7 @@ Post behavior to preserve:
 
 ## Markdown and Code Blocks
 
-Markdown supports generated/collapsible tables of contents, remark math, and KaTeX rendering. Shiki uses paired GitHub light/dark themes plus filename, highlight, word-highlight, and diff transformers.
-
-The `as any` casts around Shiki transformers and `rehypeKatex` in `astro.config.ts` are deliberate compatibility workarounds for dependency type mismatches. Do not remove them unless the relevant package versions and a full build confirm the workaround is no longer needed.
+The layout adds a table of contents to posts, so do not write a "Table of contents" heading. Markdown supports callouts, remark math, and KaTeX rendering. Keep `katex` on the version `rehype-katex` uses (0.16), so the styles match the HTML. Shiki uses paired GitHub light/dark themes plus filename, highlight, word-highlight, and diff transformers.
 
 ## Environment and Generated Files
 

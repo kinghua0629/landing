@@ -24,19 +24,20 @@ Inside of AstroPaper, you'll see the following folders and files:
 │   │   ├── icons/
 │   │   └── images/
 │   ├── components/
-│   ├── data/
-│   │   └── blog/
+│   ├── content/
+│   │   ├── pages/
+│   │   └── posts/
 │   │       └── some-blog-posts.md
+│   ├── custom/ # own additions, such as comments
+│   ├── i18n/
 │   ├── layouts/
 │   ├── pages/
 │   ├── scripts/
 │   ├── styles/
 │   ├── utils/
 │   ├── config.ts
-│   ├── constants.ts
-│   ├── content.config.ts
-│   ├── env.d.ts
-│   └── remark-collapse.d.ts
+│   └── content.config.ts
+├── astro-paper.config.ts # site settings
 └── astro.config.ts
 ```
 
@@ -44,7 +45,7 @@ Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page
 
 Any static assets, like images, can be placed in the `public/` directory.
 
-All blog posts are stored in `src/data/blog` directory.
+All blog posts are stored in `src/content/posts` directory.
 
 ## 📖 Documentation
 

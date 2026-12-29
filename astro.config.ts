@@ -1,39 +1,60 @@
-import { defineConfig, envField, fontProviders } from "astro/config";
+import {
+  defineConfig,
+  envField,
+  fontProviders,
+  svgoOptimizer,
+} from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
+import mdx from "@astrojs/mdx";
+import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
-import remarkToc from "remark-toc";
-import remarkCollapse from "remark-collapse";
+import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
+import rehypeCallouts from "rehype-callouts";
+import rehypeKatex from "rehype-katex";
+import remarkMath from "remark-math";
 import {
   transformerNotationDiff,
   transformerNotationHighlight,
   transformerNotationWordHighlight,
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
-import { SITE } from "./src/config";
-import remarkMath from "remark-math";
-import rehypeKatex from "rehype-katex";
-import mdx from "@astrojs/mdx";
-import { unified } from "@astrojs/markdown-remark";
+import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
+import {
+  inlineTocDeprecation,
+  rehypeInlineToc,
+} from "./src/utils/rehypeInlineToc";
+import config from "./astro-paper.config";
 
-import react from "@astrojs/react";
-
-// https://astro.build/config
 export default defineConfig({
-  site: SITE.website,
-  integrations: [sitemap({
-    filter: page => SITE.showArchives || !page.endsWith("/archives"),
-  }), react(), mdx()],
+  site: config.site.url,
+  integrations: [
+    react(),
+    mdx(),
+    sitemap({
+      filter: page =>
+        config.features?.showArchives !== false || !/\/archives\/?$/.test(page),
+    }),
+    inlineTocDeprecation(),
+  ],
+  i18n: {
+    locales: ["en"],
+    defaultLocale: "en",
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   markdown: {
     processor: unified({
-      remarkPlugins: [
-        remarkToc,
-        [remarkCollapse, { test: "Table of contents" }],
-        remarkMath,
+      remarkPlugins: [remarkMath],
+      rehypePlugins: [
+        rehypeHeadingIds,
+        rehypeInlineToc,
+        rehypeCallouts,
+        rehypeTableWrapper,
+        rehypeKatex,
       ],
-      rehypePlugins: [rehypeKatex as any],
     }),
     shikiConfig: {
-      // For more themes, visit https://shiki.style/themes
       themes: { light: "github-light-default", dark: "github-dark-default" },
       defaultColor: false,
       wrap: false,
@@ -42,23 +63,23 @@ export default defineConfig({
         transformerNotationHighlight(),
         transformerNotationWordHighlight(),
         transformerNotationDiff({ matchAlgorithm: "v3" }),
-      ] as any,
+      ],
     },
   },
   vite: {
-    // eslint-disable-next-line
-    // @ts-ignore
-    // This will be fixed in Astro 6 with Vite 7 support
-    // See: https://github.com/withastro/astro/issues/14030
     plugins: [tailwindcss()],
-    optimizeDeps: {
-      exclude: ["@resvg/resvg-js"],
+  },
+  fonts: [
+    {
+      name: "Google Sans Code",
+      cssVariable: "--font-google-sans-code",
+      provider: fontProviders.google(),
+      fallbacks: ["monospace"],
+      weights: [300, 400, 500, 600, 700],
+      styles: ["normal", "italic"],
+      formats: ["woff", "ttf"],
     },
-  },
-  image: {
-    responsiveStyles: true,
-    layout: "constrained",
-  },
+  ],
   env: {
     schema: {
       PUBLIC_GOOGLE_SITE_VERIFICATION: envField.string({
@@ -68,14 +89,7 @@ export default defineConfig({
       }),
     },
   },
-  fonts: [
-      {
-        name: "Google Sans Code",
-        cssVariable: "--font-google-sans-code",
-        provider: fontProviders.google(),
-        fallbacks: ["monospace"],
-        weights: [300, 400, 500, 600, 700],
-        styles: ["normal", "italic"],
-      },
-    ],
+  experimental: {
+    svgOptimizer: svgoOptimizer(),
+  },
 });

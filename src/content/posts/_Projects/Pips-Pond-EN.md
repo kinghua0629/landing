@@ -74,10 +74,10 @@ The app is written with SwiftUI and AppKit, and it has no third-party dependenci
 Version 1.1.0 also fixed a performance problem. Before this version, Pip kept moving in the background after the pond was closed, which wasted CPU. Now the animation pauses when a window cannot be seen, and the breathing animation runs at a lower frame rate. This table shows the share of one CPU core before and after the change:
 
 | State (after opening the pond once) | Before | After |
-| :---------------------------------- | -----: | ----: |
-| Walking                             |    23% |   11% |
-| Standing                            |    17% |    6% |
-| Hidden                              |    16% |  1.5% |
+| :---------------------------------: | :----: | :---: |
+|               Walking               |  23%   |  11%  |
+|              Standing               |  17%   |  6%   |
+|               Hidden                |  16%   | 1.5%  |
 
 ## How to install it
 

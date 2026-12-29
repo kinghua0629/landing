@@ -24,13 +24,9 @@ The latest version is 1.1.0, and the code is on [GitHub](https://github.com/king
 
 ## Inspiration
 
-I am an international student, and I feel lonely when I study abroad. When I am studying, there is often only a computer beside me, so I wanted to find something to keep me company.
+Being an international student studying far from home can feel lonely at times—especially late at night in front of a laptop. I wanted a quiet little companion to keep me company while I study, and since I have a pet turtle back home, I thought: why not bring it onto my Mac desktop?
 
-I have a little turtle at home, and I started to wonder if I could bring it to my computer. Then it would be next to me every time I sit down to study.
-
-This is where Pip comes from. First of all, I wanted Pip to be a companion, so Pip lives on the desktop, and I can see it without opening a window. When I start to focus, Pip sits down and studies with me. When I finish, Pip reminds me to take a break.
-
-If you are also studying far from home, I hope Pip can keep you company too.
+Most productivity apps lean on pressure—broken streaks, red overdue counters, and constant nudges. I wanted the opposite: something quiet, gentle, and completely offline that simply keeps you company on your screen while you work. That’s how Pip’s Pond came to be—an offline macOS desktop study companion for Apple Silicon Macs, starring Pip the little desktop turtle.
 
 ## Main features
 

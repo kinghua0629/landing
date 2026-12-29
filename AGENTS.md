@@ -38,7 +38,7 @@ The production Docker image builds with pnpm and serves `dist/` from Nginx on po
 | --- | --- | --- |
 | `/` | `index.astro` | Profile hero, education, featured posts, and recent posts |
 | `/about/` | `about.astro` + `src/content/pages/about.md` | Bilingual about page with Markdown, code, and math |
-| `/CV/` | `CV.astro` + `src/content/pages/cv.md` | Embedded CV PDF viewer |
+| `/CV/` | `CV.astro` + `src/content/pages/cv.md` | CV drawn from the PDF in the `myCV` repository, with download and open buttons |
 | `/posts/` | `posts/[...page].astro` | Paginated post listing |
 | `/posts/[slug]/` | `posts/[...slug]/index.astro` | Static blog post pages |
 | `/posts/[slug]/index.png` | `posts/[...slug]/index.png.ts` | Per-post dynamic OG images |
@@ -54,7 +54,7 @@ The production Docker image builds with pnpm and serves `dist/` from Nginx on po
 ### Important Files
 
 - `astro-paper.config.ts`: all site settings, such as URL, author, pagination, features, language, timezone, social links and share links. `src/config.ts` only fills in defaults, so do not edit it for settings.
-- `src/custom/`: this site's own additions, which AstroPaper never changes. `Comments.tsx` holds the Giscus configuration, `PostEnd.astro` renders it, and `Head.astro` loads the KaTeX styles.
+- `src/custom/`: this site's own additions, which AstroPaper never changes. `Comments.tsx` holds the Giscus configuration, `PostEnd.astro` renders it, `Head.astro` loads the KaTeX styles, and `CvViewer.tsx` with `CvPages.tsx` shows the CV with `react-pdf`. Keep `pdfjs-dist` on the exact version `react-pdf` depends on, or the CV fails to load.
 - `src/content.config.ts`: the `posts` and `pages` content collections and their frontmatter schemas.
 - `src/i18n/`: the theme's interface text.
 - `astro.config.ts`: sitemap, React, MDX, Markdown math/callout/table processing, Shiki transformers, Tailwind Vite integration, responsive images, environment schema, and Google font configuration.

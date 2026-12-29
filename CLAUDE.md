@@ -26,7 +26,7 @@ pnpm lint         # ESLint (flat config, typescript-eslint + eslint-plugin-astro
 |---|---|
 | `/` | `index.astro` — hero + featured/recent posts |
 | `/about/` | `about.astro` + `src/content/pages/about.md` — bilingual English/Chinese, LaTeX, code blocks |
-| `/CV/` | `CV.astro` + `src/content/pages/cv.md` — embedded PDF viewer |
+| `/CV/` | `CV.astro` + `src/content/pages/cv.md` — CV drawn from the `myCV` PDF with `react-pdf` |
 | `/posts/` | `posts/[...page].astro` — paginated post list |
 | `/posts/[slug]/` | `posts/[...slug]/index.astro` — individual post |
 | `/tags/` | `tags/index.astro` — all tags |
@@ -59,6 +59,7 @@ Light/dark mode via `data-theme` attribute on `<html>`, set by system preference
 
 ### Known Issues
 
+- **`pdfjs-dist` must match `react-pdf`**: update both together, or the CV page fails to load.
 - **`katex` stays on 0.16**: `rehype-katex` renders with 0.16, and the styles must match that HTML.
 
 ### Layout Hierarchy

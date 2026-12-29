@@ -5,7 +5,10 @@ import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
+import CvViewer from "@/custom/CvViewer";
 import config from "@/config";
+
+const CV_URL = "https://kinghua0629.github.io/myCV/cv-1.pdf";
 
 const cv = await getEntry("pages", "cv");
 
@@ -30,6 +33,7 @@ const { Content } = await render(cv);
 
   <Main pageTitle={cv.data.title} class="app-prose">
     <Content />
+    <CvViewer client:load src={CV_URL} fileName="Ziwen-Hua-CV.pdf" />
   </Main>
 
   <Footer />

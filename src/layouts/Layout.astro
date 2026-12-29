@@ -103,12 +103,12 @@ const rssHref = getAssetPath("rss.xml");
         const prefersDark = window.matchMedia(
           "(prefers-color-scheme: dark)"
         ).matches;
-        const theme = stored ?? (prefersDark ? "dark" : "light");
+        const chosen = stored === "light" || stored === "dark" ? stored : null;
+        const theme = chosen ?? (prefersDark ? "dark" : "light");
         const root = document.firstElementChild;
         root?.setAttribute("data-theme", theme);
+        root?.setAttribute("data-theme-mode", chosen ?? "auto");
         root?.classList.toggle("dark", theme === "dark");
-        // Expose value so theme.ts can skip re-detection.
-        window.__theme = { value: theme };
       })();
     </script>
 

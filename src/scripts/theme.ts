@@ -1,30 +1,42 @@
 const THEME_KEY = "theme";
 const LIGHT = "light";
 const DARK = "dark";
+const AUTO = "auto";
 
-function getPreferredTheme(): string {
+type Mode = typeof AUTO | typeof LIGHT | typeof DARK;
+
+// The button steps through the modes in this order.
+const NEXT: Record<Mode, Mode> = { auto: LIGHT, light: DARK, dark: AUTO };
+
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+// Only an explicit choice is stored. No stored value means "follow the system".
+function getMode(): Mode {
   const stored = localStorage.getItem(THEME_KEY);
-  if (stored) return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? DARK
-    : LIGHT;
+  return stored === LIGHT || stored === DARK ? stored : AUTO;
 }
 
-// Reuse the value already set by the inline FOUC-prevention script if available.
-let themeValue: string =
-  (window as unknown as { __theme?: { value: string } }).__theme?.value ??
-  getPreferredTheme();
-
-function persist(): void {
-  localStorage.setItem(THEME_KEY, themeValue);
+function setMode(mode: Mode): void {
+  if (mode === AUTO) localStorage.removeItem(THEME_KEY);
+  else localStorage.setItem(THEME_KEY, mode);
   reflect();
 }
 
 function reflect(): void {
-  const root = document.firstElementChild;
-  root?.setAttribute("data-theme", themeValue);
-  root?.classList.toggle("dark", themeValue === DARK);
-  document.querySelector("#theme-btn")?.setAttribute("aria-label", themeValue);
+  const mode = getMode();
+  const theme = mode === AUTO ? (systemDark.matches ? DARK : LIGHT) : mode;
+
+  const root = document.documentElement;
+  root.setAttribute("data-theme", theme);
+  root.setAttribute("data-theme-mode", mode);
+  root.classList.toggle("dark", theme === DARK);
+
+  const button = document.querySelector<HTMLElement>("#theme-btn");
+  const label = button?.dataset[mode];
+  if (button && label) {
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  }
 
   // Fill <meta name="theme-color"> with the computed background colour so
   // Android's browser chrome matches the page background.
@@ -36,10 +48,9 @@ function reflect(): void {
 
 function setup(): void {
   reflect();
-  document.querySelector("#theme-btn")?.addEventListener("click", () => {
-    themeValue = themeValue === LIGHT ? DARK : LIGHT;
-    persist();
-  });
+  document
+    .querySelector("#theme-btn")
+    ?.addEventListener("click", () => setMode(NEXT[getMode()]));
 }
 
 setup();
@@ -60,10 +71,5 @@ document.addEventListener("astro:before-swap", event => {
   }
 });
 
-// Sync with OS-level dark/light preference changes.
-window
-  .matchMedia("(prefers-color-scheme: dark)")
-  .addEventListener("change", ({ matches }) => {
-    themeValue = matches ? DARK : LIGHT;
-    persist();
-  });
+// Follow OS-level changes. An explicit choice still wins inside reflect().
+systemDark.addEventListener("change", reflect);

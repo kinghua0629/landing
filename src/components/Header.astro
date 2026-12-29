@@ -6,6 +6,7 @@ import IconArchive from "@/assets/icons/IconArchive.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconMoon from "@/assets/icons/IconMoon.svg";
+import IconDeviceDesktop from "@/assets/icons/IconDeviceDesktop.svg";
 import IconX from "@/assets/icons/IconX.svg";
 import LinkButton from "./LinkButton.astro";
 import { stripBase, stripLocale } from "@/utils/withBase";
@@ -158,11 +159,15 @@ const isActive = (path: string) => {
                 id="theme-btn"
                 class="focus-outline hover:[&>svg]:stroke-accent relative size-12 p-4 sm:size-8"
                 title={t.a11y.toggleTheme}
-                aria-label="auto"
+                aria-label={t.a11y.toggleTheme}
                 aria-live="polite"
+                data-auto="Theme: system"
+                data-light="Theme: light"
+                data-dark="Theme: dark"
               >
-                <IconMoon class="absolute top-[50%] left-[50%] translate-[-50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-                <IconSunHigh class="absolute top-[50%] left-[50%] translate-[-50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+                <IconDeviceDesktop class="absolute top-[50%] left-[50%] translate-[-50%] scale-0 transition-all in-data-[theme-mode=auto]:scale-100" />
+                <IconSunHigh class="absolute top-[50%] left-[50%] translate-[-50%] scale-0 rotate-90 transition-all in-data-[theme-mode=light]:scale-100 in-data-[theme-mode=light]:rotate-0" />
+                <IconMoon class="absolute top-[50%] left-[50%] translate-[-50%] scale-0 -rotate-90 transition-all in-data-[theme-mode=dark]:scale-100 in-data-[theme-mode=dark]:rotate-0" />
               </button>
             </li>
           )

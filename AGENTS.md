@@ -72,7 +72,7 @@ The production Docker image builds with pnpm and serves `dist/` from Nginx on po
 - `src/components/Main.astro`: standard content wrapper with a page title.
 - `src/custom/Comments.tsx`: the React client island; all other UI components are Astro components.
 
-Theme files changed for this site, which need care in the next upgrade: `Header.astro` (CV link), `Footer.astro` (name and status link), `pages/index.astro` (introduction and education), `pages/CV.astro`, `posts/[...slug]/index.png.ts` (Chinese font), `theme.css` (light accent), and `astro.config.ts` (React, math, and code themes).
+Theme files changed for this site, which need care in the next upgrade: `Header.astro` (CV link and three-mode theme button), `Layout.astro` and `scripts/theme.ts` (theme modes), `Footer.astro` (name and status link), `pages/index.astro` (introduction and education), `pages/CV.astro`, `posts/[...slug]/index.png.ts` (Chinese font), `theme.css` (light accent), and `astro.config.ts` (React, math, and code themes).
 
 ## Blog Content
 
@@ -106,7 +106,7 @@ Post behavior to preserve:
 ## Styling and Client Behavior
 
 - Tailwind 4 is configured in CSS via `@import "tailwindcss"` and `@theme inline`; there is no `tailwind.config` file.
-- Light/dark mode uses `data-theme` on `<html>`, system preference, and `localStorage`. The inline head script prevents a flash before `src/scripts/theme.ts` loads.
+- Light/dark mode uses `data-theme` on `<html>`, system preference, and `localStorage`. The header button steps through system, light and dark. Only an explicit light or dark choice is stored. `data-theme-mode` on `<html>` holds the mode and picks the button icon. The inline head script prevents a flash before `src/scripts/theme.ts` loads.
 - Theme colors are CSS custom properties: light uses blue as the accent and dark uses orange.
 - Astro's `ClientRouter` is enabled. Client scripts that must rerun after navigation should use Astro lifecycle events or the appropriate `data-astro-rerun` behavior.
 - Searchable post content is marked with `data-pagefind-body`; navigation-only areas use `data-pagefind-ignore`.

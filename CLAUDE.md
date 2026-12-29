@@ -55,7 +55,7 @@ Blog posts live in category subdirectories under `src/content/posts/`:
 
 ### Theme System
 
-Light/dark mode via `data-theme` attribute on `<html>`, toggled by system preference + localStorage. Inline script in `<head>` prevents FOUC. CSS custom properties define accent colors (blue for light, orange for dark). Tailwind v4 configuration is CSS-first (`@theme inline` in `src/styles/theme.css`, no `tailwind.config`).
+Light/dark mode via `data-theme` attribute on `<html>`, set by system preference unless the visitor picks light or dark (stored in localStorage). The header button steps through system → light → dark, with the mode in `data-theme-mode`. Inline script in `<head>` prevents FOUC. CSS custom properties define accent colors (blue for light, orange for dark). Tailwind v4 configuration is CSS-first (`@theme inline` in `src/styles/theme.css`, no `tailwind.config`).
 
 ### Known Issues
 

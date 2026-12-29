@@ -32,8 +32,8 @@ const { Content } = await render(cv);
   <Breadcrumb />
 
   <Main pageTitle={cv.data.title} class="app-prose">
-    <Content />
     <CvViewer client:load src={CV_URL} fileName="Ziwen-Hua-CV.pdf" />
+    <Content />
   </Main>
 
   <Footer />

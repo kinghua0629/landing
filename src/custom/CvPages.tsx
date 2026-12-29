@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
+import "./cv.css";
 // `pdfjs-dist` must be the exact version react-pdf depends on, or the worker
 // refuses to start.
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?worker&url";

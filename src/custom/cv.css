@@ -1,0 +1,8 @@
+/* The text layer over the CV is transparent and only makes the text
+ * selectable. The site's selection style turns selected text white, which would
+ * show that layer as a second, shifted copy, so keep it transparent here. The
+ * sheet is always white, so the highlight is the same in both themes. */
+.react-pdf__Page .textLayer :not(br)::selection {
+  color: transparent;
+  background: rgb(28 124 255 / 0.25);
+}

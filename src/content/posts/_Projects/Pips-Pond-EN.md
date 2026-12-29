@@ -22,6 +22,16 @@ Pip’s Pond is a desktop pet for macOS. Pip is a Maryland terrapin who walks ar
 
 The latest version is 1.1.0, and the code is on [GitHub](https://github.com/kinghua0629/PipsPond).
 
+## Inspiration
+
+I am an international student, and I feel lonely when I study abroad. When I am studying, there is often only a computer beside me, so I wanted to find something to keep me company.
+
+I have a little turtle at home, and I started to wonder if I could bring it to my computer. Then it would be next to me every time I sit down to study.
+
+This is where Pip comes from. First of all, I wanted Pip to be a companion, so Pip lives on the desktop, and I can see it without opening a window. When I start to focus, Pip sits down and studies with me. When I finish, Pip reminds me to take a break.
+
+If you are also studying far from home, I hope Pip can keep you company too.
+
 ## Main features
 
 ### 1. Pip on your desktop

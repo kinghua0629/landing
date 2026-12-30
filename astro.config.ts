@@ -23,6 +23,7 @@ import {
   inlineTocDeprecation,
   rehypeInlineToc,
 } from "./src/utils/rehypeInlineToc";
+import { chineseFontProvider } from "./src/custom/chineseFont";
 import config from "./astro-paper.config";
 
 export default defineConfig({
@@ -74,10 +75,21 @@ export default defineConfig({
       name: "Google Sans Code",
       cssVariable: "--font-google-sans-code",
       provider: fontProviders.google(),
-      fallbacks: ["monospace"],
+      // Chinese comes before `monospace`, which has its own Chinese characters
+      // on some systems.
+      fallbacks: ["var(--font-noto-sans-sc)", "monospace"],
       weights: [300, 400, 500, 600, 700],
       styles: ["normal", "italic"],
       formats: ["woff", "ttf"],
+    },
+    {
+      name: "Noto Sans SC",
+      cssVariable: "--font-noto-sans-sc",
+      provider: chineseFontProvider(),
+      fallbacks: [],
+      weights: ["400 700"],
+      styles: ["normal"],
+      formats: ["woff2"],
     },
   ],
   env: {

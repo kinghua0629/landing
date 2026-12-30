@@ -54,12 +54,13 @@ The production Docker image builds with pnpm and serves `dist/` from Nginx on po
 ### Important Files
 
 - `astro-paper.config.ts`: all site settings, such as URL, author, pagination, features, language, timezone, social links and share links. `src/config.ts` only fills in defaults, so do not edit it for settings.
-- `src/custom/`: this site's own additions, which AstroPaper never changes. `Comments.tsx` holds the Giscus configuration, `PostEnd.astro` renders it, `Head.astro` loads the KaTeX styles, and `CvViewer.tsx` with `CvPages.tsx` shows the CV with `react-pdf`. Keep `pdfjs-dist` on the exact version `react-pdf` depends on, or the CV fails to load.
+- `src/custom/`: this site's own additions, which AstroPaper never changes. `Comments.tsx` holds the Giscus configuration, `PostEnd.astro` renders it, `Head.astro` loads the KaTeX styles and the Chinese font, and `CvViewer.tsx` with `CvPages.tsx` shows the CV with `react-pdf`. Keep `pdfjs-dist` on the exact version `react-pdf` depends on, or the CV fails to load.
 - `src/content.config.ts`: the `posts` and `pages` content collections and their frontmatter schemas.
 - `src/i18n/`: the theme's interface text.
 - `astro.config.ts`: sitemap, React, MDX, Markdown math/callout/table processing, Shiki transformers, Tailwind Vite integration, responsive images, environment schema, and Google font configuration.
 - `src/utils/`: post filtering/sorting, tags and paths, slugs, OG generation, and Shiki helpers.
 - `src/styles/theme.css`: light/dark color tokens. `src/styles/global.css`: Tailwind 4 setup and shared layout utilities.
+- `src/custom/chineseFont.ts`: gives pages Noto Sans SC for Chinese text, limited to the characters found in `src/` when the build starts. Restart `pnpm dev` after adding new characters.
 - `src/utils/loadChineseFont.ts`: fetches Noto Sans SC at build time so Chinese titles show in OG images. The theme font has no Chinese characters.
 - `src/styles/typography.css`: prose and Markdown-content styling.
 
@@ -72,7 +73,7 @@ The production Docker image builds with pnpm and serves `dist/` from Nginx on po
 - `src/components/Main.astro`: standard content wrapper with a page title.
 - `src/custom/Comments.tsx`: the React client island; all other UI components are Astro components.
 
-Theme files changed for this site, which need care in the next upgrade: `Header.astro` (CV link and three-mode theme button), `Layout.astro` and `scripts/theme.ts` (theme modes), `Footer.astro` (name and status link), `pages/index.astro` (introduction and education), `pages/CV.astro`, `posts/[...slug]/index.png.ts` (Chinese font), `theme.css` (light accent), and `astro.config.ts` (React, math, and code themes).
+Theme files changed for this site, which need care in the next upgrade: `Header.astro` (CV link and three-mode theme button), `Layout.astro` and `scripts/theme.ts` (theme modes), `Footer.astro` (name and status link), `pages/index.astro` (introduction and education), `pages/CV.astro`, `posts/[...slug]/index.png.ts` (Chinese font), `theme.css` (light accent), and `astro.config.ts` (React, math, code themes, and Chinese font).
 
 ## Blog Content
 

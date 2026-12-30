@@ -40,6 +40,7 @@ pnpm lint         # ESLint (flat config, typescript-eslint + eslint-plugin-astro
 - **`astro-paper.config.ts`** — All site settings (URL, author, pagination, features, timezone, social and share links). `src/config.ts` only fills in defaults
 - **`src/custom/`** — This site's own additions, never changed by AstroPaper: Giscus comments (`Comments.tsx`, `PostEnd.astro`) and KaTeX styles (`Head.astro`)
 - **`src/content.config.ts`** — Zod schemas for the `posts` and `pages` collections
+- **`src/custom/chineseFont.ts`** — Gives pages Noto Sans SC for Chinese text, limited to the characters found in `src/` when the build starts
 - **`src/utils/loadChineseFont.ts`** — Loads Noto Sans SC at build time so Chinese titles show in OG images
 - **`astro.config.ts`** — Integrations (sitemap, react, mdx), Markdown plugins (remark-math, rehype-katex, callouts), Shiki highlighting, Tailwind v4 via Vite plugin, fonts
 

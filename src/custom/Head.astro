@@ -1,6 +1,7 @@
 ---
 // Rendered in <head> on every page, after the theme's own tags.
 // AstroPaper never changes this file after release.
+import { Font } from "astro:assets";
 import "katex/dist/katex.min.css";
 
 type Props = {
@@ -8,6 +9,8 @@ type Props = {
   description: string;
 };
 ---
+
+<Font cssVariable="--font-noto-sans-sc" />
 
 <style is:global>
   .app-prose .katex-display {

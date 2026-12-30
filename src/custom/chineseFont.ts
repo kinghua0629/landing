@@ -1,17 +1,15 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fontProviders } from "astro/config";
+import { findMiSansFiles } from "./miSans";
 
-// Google Sans Code has no Chinese characters, so Chinese text uses Noto Sans SC
-// on every device. The full font is several megabytes, so only the characters
-// found in `src/` are requested. Anything else, such as a new character typed
-// in the search box, falls back to the visitor's system font.
+// Google Sans Code has no Chinese characters, so Chinese text uses MiSans on
+// every device. The full font is several megabytes, so only the files with
+// characters found in `src/` are used. Anything else, such as a new character
+// typed in the search box, falls back to the visitor's system font.
 
 const CHINESE = /[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]/g;
 const TEXT_FILE = /\.(md|mdx|astro|ts|tsx)$/;
-
-/** Google ignores the character list and sends the full font if it is too long. */
-const MAX_CHARACTERS = 400;
 
 function findCharacters(folder: string) {
   const characters = new Set<string>();
@@ -28,32 +26,35 @@ function findCharacters(folder: string) {
   return [...characters].sort();
 }
 
-/** Google Fonts, limited to the Chinese characters this site uses. */
+const toUnicodeRange = (character: string) =>
+  `U+${character.codePointAt(0)!.toString(16)}`;
+
+/** MiSans, with Noto Sans SC for the few characters Xiaomi leaves out. */
 export function chineseFontProvider(): ReturnType<typeof fontProviders.google> {
   const google = fontProviders.google();
 
   return {
-    ...google,
-    name: "google-chinese",
+    name: "misans",
+    init: google.init,
     async resolveFont(options) {
-      const characters = findCharacters("src");
-      const groups = Array.from(
-        { length: Math.ceil(characters.length / MAX_CHARACTERS) },
-        (_, index) =>
-          characters.slice(index * MAX_CHARACTERS, (index + 1) * MAX_CHARACTERS)
-      );
+      const { files, missing } = await findMiSansFiles(findCharacters("src"));
 
-      // Google lists the characters of each file, so browsers only download the
-      // files that a page needs.
-      const results = await Promise.all(
-        groups.map(glyphs =>
-          google.resolveFont({
-            ...options,
-            options: { experimental: { glyphs } },
-          })
-        )
-      );
-      return { fonts: results.flatMap(result => result?.fonts ?? []) };
+      // Each file lists its characters, so browsers only download the files
+      // that a page needs.
+      const miSans = files.map(file => ({
+        src: [{ url: file.woff2, format: "woff2" }],
+        weight: file.weight,
+        style: "normal",
+        unicodeRange: file.characters.map(toUnicodeRange),
+      }));
+      if (missing.length === 0) return { fonts: miSans };
+
+      const noto = await google.resolveFont({
+        ...options,
+        familyName: "Noto Sans SC",
+        options: { experimental: { glyphs: missing } },
+      });
+      return { fonts: [...miSans, ...(noto?.fonts ?? [])] };
     },
   };
 }

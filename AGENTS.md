@@ -57,11 +57,12 @@ The production Docker image builds with pnpm and serves `dist/` from Nginx on po
 - `src/custom/`: this site's own additions, which AstroPaper never changes. `Comments.tsx` holds the Giscus configuration, `PostEnd.astro` renders it, `Head.astro` loads the KaTeX styles and the Chinese font, and `CvViewer.tsx` with `CvPages.tsx` shows the CV with `react-pdf`. Keep `pdfjs-dist` on the exact version `react-pdf` depends on, or the CV fails to load.
 - `src/content.config.ts`: the `posts` and `pages` content collections and their frontmatter schemas.
 - `src/i18n/`: the theme's interface text.
-- `astro.config.ts`: sitemap, React, MDX, Markdown math/callout/table processing, Shiki transformers, Tailwind Vite integration, responsive images, environment schema, and Google font configuration.
+- `astro.config.ts`: sitemap, React, MDX, Markdown math/callout/table processing, Shiki transformers, Tailwind Vite integration, responsive images, environment schema, and font configuration.
 - `src/utils/`: post filtering/sorting, tags and paths, slugs, OG generation, and Shiki helpers.
 - `src/styles/theme.css`: light/dark color tokens. `src/styles/global.css`: Tailwind 4 setup and shared layout utilities.
-- `src/custom/chineseFont.ts`: gives pages Noto Sans SC for Chinese text, limited to the characters found in `src/` when the build starts. Restart `pnpm dev` after adding new characters.
-- `src/utils/loadChineseFont.ts`: fetches Noto Sans SC at build time so Chinese titles show in OG images. The theme font has no Chinese characters.
+- `src/custom/miSans.ts`: finds the files of MiSans, from Xiaomi's web font service, that hold a set of characters.
+- `src/custom/chineseFont.ts`: gives pages MiSans for Chinese text, limited to the characters found in `src/` when the build starts. Noto Sans SC covers the few characters Xiaomi leaves out, such as `？`. Restart `pnpm dev` after adding new characters.
+- `src/utils/loadChineseFont.ts`: fetches the same fonts at build time so Chinese titles show in OG images. The theme font has no Chinese characters.
 - `src/styles/typography.css`: prose and Markdown-content styling.
 
 ### Layout and Component Structure

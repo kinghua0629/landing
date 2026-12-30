@@ -77,17 +77,17 @@ export default defineConfig({
       provider: fontProviders.google(),
       // Chinese comes before `monospace`, which has its own Chinese characters
       // on some systems.
-      fallbacks: ["var(--font-noto-sans-sc)", "monospace"],
+      fallbacks: ["var(--font-misans)", "monospace"],
       weights: [300, 400, 500, 600, 700],
       styles: ["normal", "italic"],
       formats: ["woff", "ttf"],
     },
     {
-      name: "Noto Sans SC",
-      cssVariable: "--font-noto-sans-sc",
+      name: "MiSans",
+      cssVariable: "--font-misans",
       provider: chineseFontProvider(),
       fallbacks: [],
-      weights: ["400 700"],
+      weights: [400, 700],
       styles: ["normal"],
       formats: ["woff2"],
     },

@@ -34,7 +34,7 @@ export default defineAstroPaperConfig({
       name: "linkedin",
       url: "https://www.linkedin.com/in/ziwen-hua-625a6a3b4/",
     },
-    { name: "mail", url: "mailto:oscarhua0629@gmail.com" },
+    { name: "mail", url: "mailto:contact@oscarhua0629.com" },
   ],
   shareLinks: [
     { name: "whatsapp", url: "https://wa.me/?text=" },

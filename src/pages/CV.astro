@@ -9,6 +9,7 @@ import CvViewer from "@/custom/CvViewer";
 import config from "@/config";
 
 const CV_URL = "https://kinghua0629.github.io/myCV/cv-1.pdf";
+const PRINT_CV_URL = "https://kinghua0629.github.io/myCV/cv-black.pdf";
 
 const cv = await getEntry("pages", "cv");
 
@@ -32,7 +33,13 @@ const { Content } = await render(cv);
   <Breadcrumb />
 
   <Main pageTitle={cv.data.title} class="app-prose">
-    <CvViewer client:load src={CV_URL} fileName="Ziwen-Hua-CV.pdf" />
+    <CvViewer
+      client:load
+      src={CV_URL}
+      fileName="Ziwen-Hua-CV.pdf"
+      printSrc={PRINT_CV_URL}
+      printFileName="Ziwen-Hua-CV-printable.pdf"
+    />
     <Content />
   </Main>
 

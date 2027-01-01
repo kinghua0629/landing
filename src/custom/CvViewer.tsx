@@ -16,6 +16,10 @@ type Props = {
   src: string;
   /** File name the visitor gets when downloading. */
   fileName: string;
+  /** Black version with links written out, for printing. Same host rules. */
+  printSrc: string;
+  /** File name the visitor gets when downloading the printable version. */
+  printFileName: string;
 };
 
 const BUTTON =
@@ -36,6 +40,36 @@ const Icon = ({ children }: { children: ReactNode }) => (
   </svg>
 );
 
+async function fetchPdf(url: string) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Could not load ${url}`);
+  return new Uint8Array(await response.arrayBuffer());
+}
+
+/**
+ * Browsers ignore `download` on links to another domain and open the file
+ * instead, so save a copy made from its data. Opens the file if that fails.
+ */
+async function savePdf(
+  getData: () => Promise<Uint8Array>,
+  src: string,
+  fileName: string
+) {
+  try {
+    const data = await getData();
+    const url = URL.createObjectURL(
+      new Blob([new Uint8Array(data)], { type: "application/pdf" })
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = fileName;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  } catch {
+    window.location.assign(src);
+  }
+}
+
 /** Keeps the buttons usable when the viewer or the PDF fails to load. */
 class ErrorBoundary extends Component<
   { fallback: ReactNode; children: ReactNode },
@@ -52,7 +86,12 @@ class ErrorBoundary extends Component<
   }
 }
 
-export default function CvViewer({ src, fileName }: Props) {
+export default function CvViewer({
+  src,
+  fileName,
+  printSrc,
+  printFileName,
+}: Props) {
   const [mounted, setMounted] = useState(false);
   const [rendered, setRendered] = useState(false);
   const getData = useRef<(() => Promise<Uint8Array>) | null>(null);
@@ -60,24 +99,16 @@ export default function CvViewer({ src, fileName }: Props) {
   // PDF.js only runs in the browser, so the static page holds an empty sheet.
   useEffect(() => setMounted(true), []);
 
-  // Browsers ignore `download` on links to another domain and open the file
-  // instead, so save the copy that is already loaded.
-  async function download(event: MouseEvent) {
+  // The viewer already holds this file, so there is no need to fetch it again.
+  function download(event: MouseEvent) {
     if (!getData.current) return;
     event.preventDefault();
-    try {
-      const data = await getData.current();
-      const url = URL.createObjectURL(
-        new Blob([new Uint8Array(data)], { type: "application/pdf" })
-      );
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
-    } catch {
-      window.location.assign(src);
-    }
+    void savePdf(getData.current, src, fileName);
+  }
+
+  function downloadPrintable(event: MouseEvent) {
+    event.preventDefault();
+    void savePdf(() => fetchPdf(printSrc), printSrc, printFileName);
   }
 
   return (
@@ -90,6 +121,19 @@ export default function CvViewer({ src, fileName }: Props) {
             <path d="M12 4v12" />
           </Icon>
           Download PDF
+        </a>
+        <a
+          className={BUTTON}
+          href={printSrc}
+          download={printFileName}
+          onClick={downloadPrintable}
+        >
+          <Icon>
+            <path d="M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2" />
+            <path d="M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4" />
+            <path d="M7 15a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2z" />
+          </Icon>
+          Download printable PDF
         </a>
         <a
           className={BUTTON}
